@@ -22,8 +22,8 @@ func main() {
 	printHeader("QuadE(5,3)")
 	piscine.QuadE(5, 3)
 
-	printHeader("QuadE(5,1)")
-	piscine.QuadE(5, 1)
+	printHeader("QuadE(1,5)")
+	piscine.QuadE(1, 5)
 }
 
 func printHeader(label string) {

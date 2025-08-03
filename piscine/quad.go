@@ -2,6 +2,21 @@ package piscine
 
 import "github.com/01-edu/z01"
 
+// HELPER FUNCTION: reusable/Keeps code DRY(do-not-repeat-yourself)
+func drawRow(width int, left, middle, right rune) {
+	for col := 0; col < width; col++ {
+		switch col {
+		case 0:
+			z01.PrintRune(left)
+		case width - 1:
+			z01.PrintRune(right)
+		default:
+			z01.PrintRune(middle)
+		}
+	}
+	z01.PrintRune('\n')
+}
+
 // QUAD A CODE: Rectangle Style A
 
 func QuadA(x, y int) {
@@ -20,29 +35,14 @@ func QuadA(x, y int) {
 	}
 }
 
-// HELPER FUNCTION: reusable/Keeps code DRY(do-not-repeat-yourself)
-func drawRow(width int, left, middle, right rune) {
-	for col := 0; col < width; col++ {
-		switch col {
-		case 0:
-			z01.PrintRune(left)
-		case width - 1:
-			z01.PrintRune(right)
-		default:
-			z01.PrintRune(middle)
-		}
-	}
-	z01.PrintRune('\n')
-}
-
 // QUAD B CODE: Rectangle Style B/ Corners and sides use different characters: (Top: /****\) (Middle: * *) (Bottom: \****/)
 
 func QuadB(x, y int) {
 	if x <= 0 || y <= 0 {
 		return
 	}
-	for row := 0; row < y; row++ {
-		switch row {
+	for height := 0; height < y; height++ {
+		switch height {
 		case 0:
 			drawRow(x, '/', '*', '\\')
 		case y - 1:
@@ -59,8 +59,8 @@ func QuadC(x, y int) {
 	if x <= 0 || y <= 0 {
 		return
 	}
-	for row := 0; row < y; row++ {
-		switch row {
+	for height := 0; height < y; height++ {
+		switch height {
 		case 0:
 			drawRow(x, 'A', 'B', 'A')
 		case y - 1:
@@ -78,8 +78,8 @@ func QuadD(x, y int) {
 	if x <= 0 || y <= 0 {
 		return
 	}
-	for row := 0; row < y; row++ {
-		switch row {
+	for height := 0; height < y; height++ {
+		switch height {
 		case 0, y - 1:
 			drawRow(x, 'A', 'B', 'C')
 		default:
@@ -94,8 +94,8 @@ func QuadE(x, y int) {
 	if x <= 0 || y <= 0 {
 		return
 	}
-	for row := 0; row < y; row++ {
-		switch row {
+	for height := 0; height < y; height++ {
+		switch height {
 		case 0:
 			drawRow(x, 'A', 'B', 'C')
 		case y - 1:
