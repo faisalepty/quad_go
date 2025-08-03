@@ -2,7 +2,7 @@ package piscine
 
 import "github.com/01-edu/z01"
 
-// HELPER FUNCTION: reusable/Keeps code DRY(do-not-repeat-yourself)
+// HELPER FUNCTION
 func drawRow(width int, left, middle, right rune) {
 	for col := 0; col < width; col++ {
 		switch col {
@@ -17,7 +17,6 @@ func drawRow(width int, left, middle, right rune) {
 	z01.PrintRune('\n')
 }
 
-// QUAD A CODE: Rectangle Style A
 
 func QuadA(x, y int) {
 	if x <= 0 || y <= 0 {
@@ -35,7 +34,6 @@ func QuadA(x, y int) {
 	}
 }
 
-// QUAD B CODE: Rectangle Style B/ Corners and sides use different characters: (Top: /****\) (Middle: * *) (Bottom: \****/)
 
 func QuadB(x, y int) {
 	if x <= 0 || y <= 0 {
@@ -53,7 +51,6 @@ func QuadB(x, y int) {
 	}
 }
 
-// QUAD C CODE: Rectangle Style C: (Top corners: A) (Bottom corners: C) (Sides: B)
 
 func QuadC(x, y int) {
 	if x <= 0 || y <= 0 {
@@ -72,7 +69,6 @@ func QuadC(x, y int) {
 	}
 }
 
-// QUAD D CODE: Rectangle style D: (First and last rows are the same as A...C) (Middle rows: B...B)
 
 func QuadD(x, y int) {
 	if x <= 0 || y <= 0 {
@@ -87,8 +83,6 @@ func QuadD(x, y int) {
 		}
 	}
 }
-
-// QUAD E CODE: Mirrored corners
 
 func QuadE(x, y int) {
 	if x <= 0 || y <= 0 {
